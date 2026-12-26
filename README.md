@@ -15,7 +15,7 @@ ATELIER KRON, a dummy website for a fictional light-sculpture studio, and the de
 node render/serve.mjs
 ```
 
-Then open http://127.0.0.1:4173. Opening `index.html` directly also works, but browsers block WebGL textures from local files, so the lighting falls back to still images.
+Then open http://127.0.0.1:4173. Opening `index.html` directly also works, but browsers block scripts from loading local files, so the lighting falls back to still images.
 
 ## Check it against the skill
 

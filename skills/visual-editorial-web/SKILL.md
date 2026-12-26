@@ -17,7 +17,7 @@ Token values below are for ATELIER KRON. For another brand, replace the values i
 4. **Colour**, taken from the pictures.
 5. **Phone.** Recompose it, do not shrink it. A picture that dies in a portrait crop gets its own portrait version.
 6. **Motion**, last.
-7. **Check**: `node skills/visual-editorial-web/scripts/check.mjs`, then screenshots at 390, 768 and 1440 px.
+7. **Check**: `node skills/visual-editorial-web/scripts/check.mjs`, then screenshots at 390, 768 and 1440 px, plus 1024 by 768 and one nearly square window. Type over a picture breaks between breakpoints first.
 
 Budget: at least 90% of the first screen of every picture section is picture. At most 120 visible words on the page, not counting captions, controls and footer.
 

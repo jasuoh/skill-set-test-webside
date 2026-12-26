@@ -58,9 +58,10 @@
       prog = p;
     }
 
-    const load = src => new Promise((ok, no) => {
-      const im = new Image(); im.onload = () => im.decode().then(() => ok(im), () => ok(im)); im.onerror = no; im.src = PLATES + src;
-    });
+    const load = async src => {
+      const r = await fetch(PLATES + src); if (!r.ok) throw new Error(`${src} ${r.status}`);
+      return createImageBitmap(await r.blob());
+    };
 
     function draw() {
       queued = false;
@@ -94,7 +95,7 @@
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         });
-        size = [ims[0].naturalWidth, ims[0].naturalHeight];
+        size = [ims[0].width, ims[0].height]; ims.forEach(im => im.close());
         n += ims.length; program(n);
         return first;
       },
@@ -106,10 +107,11 @@
 
   /* ---------- hero: light travels round the crown toward the pointer ---------- */
   function hero() {
-    const box = $('.hero'), canvas = $('#crown'), tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
-    const gl = relight(canvas, () => tall ? [.5, .6] : [.78, .5]);
+    const box = $('.hero'), canvas = $('#crown'), tall = matchMedia('(max-aspect-ratio: 6/5)').matches;
+    const f = tall ? [.5, .06] : [.35, .5];
+    const gl = relight(canvas, () => f);
     if (!gl) return;
-    const centre = tall ? [.5, .47] : [.68, .39];
+    const crown = tall ? [.5, .47, 810 / 1440] : [.61, .39, 1440 / 810];   // centre in the picture, picture ratio
     const REST = Math.PI * 1.17;                                    // front left of the crown
     let angle = REST, target = REST, focus = .75, focusTo = .75, running = false, last = 0;
 
@@ -138,7 +140,10 @@
     box.addEventListener('pointermove', e => {
       if (!canvas.hasAttribute('data-ready') || intro) return;
       const r = box.getBoundingClientRect();
-      aim(Math.atan2(centre[1] - (e.clientY - r.top) / r.height, ((e.clientX - r.left) / r.width - centre[0]) * 1.5)); focusTo = 1;
+      const a = r.width / r.height / crown[2], sx = Math.min(1, a), sy = Math.min(1, 1 / a);
+      const dx = (e.clientX - r.left) / r.width - (crown[0] - (1 - sx) * f[0]) / sx;
+      const dy = (crown[1] - (1 - sy) * f[1]) / sy - (e.clientY - r.top) / r.height;
+      aim(Math.atan2(dy, dx * r.width / r.height)); focusTo = 1;
     });
     box.addEventListener('pointerleave', () => { if (!intro) { aim(REST); focusTo = .75; } });
 
@@ -168,7 +173,8 @@
   }
 
   /* ---------- light: one evening, two materials ---------- */
-  const SUNS = [[14, 1, 5600], [15.5, 1, 5100], [17, .95, 4300], [18.5, .6, 3300]];
+  // hour of each rendered sun position, its strength and its Kelvin; between two hours they cross-fade
+  const SUNS = [[14, 1, 5500], [17, .95, 4300], [18.7, .6, 3300]];
   function curve(h, pts) {
     if (h <= pts[0][0]) return pts[0][1];
     for (let i = 1; i < pts.length; i++) if (h <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (h - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]));
@@ -177,7 +183,7 @@
   const evening = h => [
     lamp(curve(h, [[17, 0], [18.5, .22], [20, .75], [22, .85]]), 3100),
     lamp(curve(h, [[14, .9], [17, .62], [19, .34], [20.5, .15], [22, .045]]), curve(h, [[14, 6600], [17, 6300], [19.5, 9500], [22, 12000]])),
-    ...SUNS.map(([at, w, k]) => lamp(w * clamp(1 - Math.abs(h - at) / 1.5), k))
+    ...SUNS.map(([at, w, k], i) => lamp(curve(h, [[SUNS[i - 1]?.[0] ?? 13, 0], [at, w], [SUNS[i + 1]?.[0] ?? 20, 0]]), k))
   ];
   const word = h => h < 16 ? 'daylight' : h < 18.75 ? 'low sun' : h < 20.75 ? 'dusk' : 'night';
   const STOPS = [14, 17, 19.5, 22];
@@ -185,8 +191,8 @@
   function light() {
     const stage = $('#stage'), still = $('#stage-still'), canvas = $('#kelch'), range = $('#hour'), clock = $('#clock');
     const buttons = [...document.querySelectorAll('.stops button')], form = $('#desk');
-    const gl = relight(canvas, () => [.68, .5]);
-    const names = ['lamp', 'sky', 'sun0', 'sun1', 'sun2', 'sun3'];
+    const gl = relight(canvas, () => [.68, .61]);
+    const names = ['lamp', 'sky', 'sun1', 'sun2', 'sun3'];
     const slot = {}, share = { bronze: 1, glass: 0 };
     let hour = 17, mat = 'bronze', anim = {}, matAnim = {}, broken = !gl;
     const loading = {};

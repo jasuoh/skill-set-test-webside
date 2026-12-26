@@ -12,8 +12,8 @@ async function open(sel, w, h) {
   const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
   p.on('pageerror', e => console.error('page error:', e.message));
   await p.goto(url);
+  await p.evaluate(s => document.querySelector(s).scrollIntoView(), sel); await p.waitForSelector(`${sel}[data-ready]`, { state: 'attached', timeout: 40000 });
   await p.addStyleTag({ content: `body>*:not(main),h1{display:none!important}${sel}{position:fixed!important;inset:0!important;z-index:99;width:${w}px!important;height:${h}px!important}` });
-  await p.waitForSelector(`${sel}[data-ready]`, { state: 'attached', timeout: 40000 });
   return p;
 }
 async function save(p, name) {

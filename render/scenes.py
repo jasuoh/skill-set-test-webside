@@ -300,7 +300,7 @@ def lot():
 
 
 # azimuth and elevation in degrees: the window patch crosses the wall from left to right
-SUNS = {'sun0': (30, 31), 'sun1': (42, 24), 'sun2': (53, 16.5), 'sun3': (62, 9.5)}
+SUNS = {'sun1': (42, 24), 'sun2': (53, 16.5), 'sun3': (62, 9.5)}
 
 
 def _kelch(material):
