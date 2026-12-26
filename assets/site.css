@@ -121,7 +121,7 @@ figcaption p { grid-column: 1; }
 figcaption h3 { grid-column: 1; font-size: var(--name); font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
 
 /* ---------- light ---------- */
-.stage { position: relative; height: calc(100svh - 11rem); min-height: 26rem; overflow: hidden; background: var(--plaster); touch-action: pan-y; cursor: ew-resize; }
+.stage { --h: max(26rem, 100svh - 11rem); position: relative; height: var(--h); width: min(100%, var(--h) * 1.7); margin-left: auto;   /* never so wide that the piece is cut */ overflow: hidden; background: var(--plaster); touch-action: pan-y; cursor: ew-resize; }
 .stage .fill { object-position: 68% 61%; }
 .desk {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s4); align-items: end;
@@ -176,7 +176,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(.9); }
 
 /* ---------- medium ---------- */
 @media (max-width: 1100px) {
-  .stage { height: calc(100svh - 17rem); }
+  .stage { --h: max(26rem, 100svh - 17rem); }
   .desk h2 { grid-column: 1 / 9; }
   .material { grid-column: 9 / 13; }
   .hour { grid-column: 1 / 13; grid-row: 2; }
@@ -192,7 +192,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(.9); }
   .g-mond { grid-column: 1 / 5; margin: 0 calc(-1 * var(--margin)) 0 0; }
   .g-lot { grid-column: 2 / 5; margin-top: 0; }
   .top nav { gap: var(--s1); margin-right: calc(-1 * var(--s1) / 2); }
-  .stage { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .stage { height: auto; width: 100%; aspect-ratio: 4 / 5; }
   .desk { row-gap: var(--s3); padding-top: var(--s3); }
   .desk h2, .material, .hour { grid-column: 1 / -1; grid-row: auto; }
   .material { justify-self: stretch; }
