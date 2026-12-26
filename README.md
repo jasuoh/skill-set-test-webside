@@ -22,6 +22,8 @@ node render/serve.mjs
 
 Then open http://127.0.0.1:4173. Opening `index.html` directly also works, but browsers block scripts from loading local files, so the lighting falls back to still images.
 
+Every push to `main` puts the site online through `.github/workflows/pages.yml`.
+
 ## Mock backend
 
 `assets/api.js` answers like a small REST API but runs in the browser. Data is kept in `localStorage`, answers take 140 to 400 ms, and invalid requests get a 422 with one message per field. Nothing is sent anywhere, and all names are made up.

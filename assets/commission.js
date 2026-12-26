@@ -70,7 +70,7 @@ form.addEventListener('submit', async e => {
   if (!r.ok) return errors(r.data.errors || {});
   errors({});
   const p = piece(), when = new Date(Date.now() + p.weeks * 6048e5).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-  $('#done-title').textContent = `Request ${r.data.ref} is in`;
+  $('#done-title').innerHTML = `Request <span class="keep">${r.data.ref}</span> is in`;
   $('#done-text').innerHTML = `${esc(p.name)} in ${esc(r.data.material.toLowerCase())} for ${esc(r.data.place)}. It takes about ${p.weeks} weeks to make, so it could be installed in ${when}.`;
   $('#done-steps').innerHTML = STAGES.map((s, i) => `<li${i ? '' : ' aria-current="step"'}>${s}</li>`).join('');
   $('#done-desk').href = `desk.html#${r.data.ref}`;

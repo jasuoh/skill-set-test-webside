@@ -5,6 +5,7 @@
 .on-light :focus-visible { outline-color: var(--ink) !important; }
 .top nav a[aria-current="page"] { text-decoration-color: currentColor; }
 .app h1 { font-size: var(--title); line-height: 1.02; letter-spacing: -0.025em; }
+.keep { white-space: nowrap; }
 [hidden] { display: none !important; }
 
 .main, .plain { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 0; border-radius: 99px; cursor: pointer; text-decoration: none; transition: transform var(--t-press) var(--ease-out), background-color var(--t-ui) var(--ease-out); }
