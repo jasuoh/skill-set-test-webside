@@ -6,6 +6,13 @@
 <title>Atelier Kron, light objects and spatial sculptures</title>
 <meta name="claude:search" content="A picture-led studio website for a fictional maker of light objects and spatial sculptures. Visitors steer the light of a glowing crown, switch six lamps on and off, and move one sculpture from daylight to night in bronze or glass. Dark green and pale plaster, wide thin type, 3D renders.">
 <meta name="description" content="Atelier Kron makes light objects and spatial sculptures in bronze, glass and alabaster. A fictional studio.">
+<link rel="canonical" href="https://jasuoh.github.io/skill-set-test-webside/">
+<meta property="og:title" content="Atelier Kron">
+<meta property="og:description" content="Light you can walk around.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jasuoh.github.io/skill-set-test-webside/">
+<meta property="og:image" content="https://jasuoh.github.io/skill-set-test-webside/assets/plates/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12302B">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/red-rose.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,19 +27,28 @@
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#light">Light</a>
-    <a href="#studio">Studio</a>
+    <a href="commission.html">Commission</a>
   </nav>
 </header>
 
 <main>
   <section class="hero" id="top" aria-labelledby="hero-title">
     <picture class="fill">
-      <source media="(max-aspect-ratio: 6/5)" srcset="assets/plates/hero-tall.webp" width="810" height="1440">
-      <img src="assets/plates/hero.webp" width="1440" height="810" fetchpriority="high"
+      <source media="(max-aspect-ratio: 6/5)" srcset="assets/plates/hero-tall.webp" width="1080" height="1920">
+      <img src="assets/plates/hero.webp" width="1920" height="1080" fetchpriority="high"
            alt="A crown of 54 glowing glass rods hangs in a tall green hall. Behind it, daylight falls through a doorway.">
     </picture>
     <canvas class="fill" id="crown" aria-hidden="true"></canvas>
     <h1 id="hero-title">Light you can walk around</h1>
+  </section>
+
+  <section class="walk" id="walk" aria-labelledby="walk-title">
+    <div class="walk-stage">
+      <img class="fill" src="assets/plates/walk/00.webp" width="1280" height="720" loading="lazy"
+           alt="Seven lit bronze arches in a row. Through them, a round bronze disc glows on the end wall.">
+      <canvas class="fill" id="walk-film" aria-hidden="true"></canvas>
+      <h2 id="walk-title">Walk through Tor</h2>
+    </div>
   </section>
 
   <section class="work" id="work" aria-labelledby="work-title">
@@ -44,43 +60,46 @@
     <ul class="gallery" role="list">
       <li class="g-tor"><figure class="piece" data-piece="tor" style="--ratio: 1760 / 1174">
         <div class="shot">
-          <img class="day" src="assets/plates/tor-day.webp" srcset="assets/plates/tor-day-s.webp 640w, assets/plates/tor-day.webp 1232w" sizes="(max-width: 760px) 100vw, 66vw" width="1232" height="821" loading="lazy" decoding="async" alt="">
-          <img class="lit" src="assets/plates/tor-lit.webp" srcset="assets/plates/tor-lit-s.webp 640w, assets/plates/tor-lit.webp 1232w" sizes="(max-width: 760px) 100vw, 66vw" width="1232" height="821" loading="lazy" decoding="async" alt="Tor: seven bronze arches, one behind the other, each with a line of light along its inner edge.">
+          <img class="day" src="assets/plates/tor-day.webp" srcset="assets/plates/tor-day-s.webp 800w, assets/plates/tor-day.webp 1760w" sizes="(max-width: 760px) 100vw, 66vw" width="1760" height="1174" loading="lazy" decoding="async" alt="">
+          <img class="lit" src="assets/plates/tor-lit.webp" srcset="assets/plates/tor-lit-s.webp 800w, assets/plates/tor-lit.webp 1760w" sizes="(max-width: 760px) 100vw, 66vw" width="1760" height="1174" loading="lazy" decoding="async" alt="Tor: seven bronze arches, one behind the other, each with a line of light along its inner edge.">
         </div>
         <figcaption><h3>Tor</h3><p>Bronze, light line</p><p>2.9 m high</p></figcaption>
       </figure></li>
       <li class="g-saeule"><figure class="piece" data-piece="saeule" style="--ratio: 1200 / 1600">
         <div class="shot">
-          <img class="day" src="assets/plates/saeule-day.webp" srcset="assets/plates/saeule-day-s.webp 640w, assets/plates/saeule-day.webp 840w" sizes="(max-width: 760px) 72vw, 32vw" width="840" height="1120" loading="lazy" decoding="async" alt="">
-          <img class="lit" src="assets/plates/saeule-lit.webp" srcset="assets/plates/saeule-lit-s.webp 640w, assets/plates/saeule-lit.webp 840w" sizes="(max-width: 760px) 72vw, 32vw" width="840" height="1120" loading="lazy" decoding="async" alt="Säule: a waisted column of thirteen stacked alabaster discs, glowing from inside.">
+          <img class="day" src="assets/plates/saeule-day.webp" srcset="assets/plates/saeule-day-s.webp 800w, assets/plates/saeule-day.webp 1200w" sizes="(max-width: 760px) 72vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="">
+          <img class="lit" src="assets/plates/saeule-lit.webp" srcset="assets/plates/saeule-lit-s.webp 800w, assets/plates/saeule-lit.webp 1200w" sizes="(max-width: 760px) 72vw, 32vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Säule: a waisted column of thirteen stacked alabaster discs, glowing from inside.">
         </div>
         <figcaption><h3>Säule</h3><p>Alabaster, bronze foot</p><p>2.5 m high</p></figcaption>
       </figure></li>
       <li class="g-halm"><figure class="piece" data-piece="halm" style="--ratio: 1200 / 1700">
         <div class="shot">
-          <img class="day" src="assets/plates/halm-day.webp" srcset="assets/plates/halm-day-s.webp 640w, assets/plates/halm-day.webp 840w" sizes="(max-width: 760px) 72vw, 32vw" width="840" height="1190" loading="lazy" decoding="async" alt="">
-          <img class="lit" src="assets/plates/halm-lit.webp" srcset="assets/plates/halm-lit-s.webp 640w, assets/plates/halm-lit.webp 840w" sizes="(max-width: 760px) 72vw, 32vw" width="840" height="1190" loading="lazy" decoding="async" alt="Halm: twenty-three thin bronze stems lean outward from one base, each with a lit tip.">
+          <img class="day" src="assets/plates/halm-day.webp" srcset="assets/plates/halm-day-s.webp 800w, assets/plates/halm-day.webp 1200w" sizes="(max-width: 760px) 72vw, 32vw" width="1200" height="1700" loading="lazy" decoding="async" alt="">
+          <img class="lit" src="assets/plates/halm-lit.webp" srcset="assets/plates/halm-lit-s.webp 800w, assets/plates/halm-lit.webp 1200w" sizes="(max-width: 760px) 72vw, 32vw" width="1200" height="1700" loading="lazy" decoding="async" alt="Halm: twenty-three thin bronze stems lean outward from one base, each with a lit tip.">
         </div>
         <figcaption><h3>Halm</h3><p>Bronze, opal glass</p><p>3.1 m high</p></figcaption>
       </figure></li>
       <li class="g-mond"><figure class="piece" data-piece="mond" style="--ratio: 1400 / 1400">
         <div class="shot">
-          <img class="day" src="assets/plates/mond-day.webp" srcset="assets/plates/mond-day-s.webp 640w, assets/plates/mond-day.webp 980w" sizes="(max-width: 760px) 100vw, 52vw" width="980" height="980" loading="lazy" decoding="async" alt="">
-          <img class="lit" src="assets/plates/mond-lit.webp" srcset="assets/plates/mond-lit-s.webp 640w, assets/plates/mond-lit.webp 980w" sizes="(max-width: 760px) 100vw, 52vw" width="980" height="980" loading="lazy" decoding="async" alt="Mond: a dark bronze disc leans against a pink plaster wall and hides the lamp behind it, so only a halo shows.">
+          <img class="day" src="assets/plates/mond-day.webp" srcset="assets/plates/mond-day-s.webp 800w, assets/plates/mond-day.webp 1400w" sizes="(max-width: 760px) 100vw, 52vw" width="1400" height="1400" loading="lazy" decoding="async" alt="">
+          <img class="lit" src="assets/plates/mond-lit.webp" srcset="assets/plates/mond-lit-s.webp 800w, assets/plates/mond-lit.webp 1400w" sizes="(max-width: 760px) 100vw, 52vw" width="1400" height="1400" loading="lazy" decoding="async" alt="Mond: a dark bronze disc leans against a pink plaster wall and hides the lamp behind it, so only a halo shows.">
         </div>
         <figcaption><h3>Mond</h3><p>Patinated bronze</p><p>2.0 m across</p></figcaption>
       </figure></li>
+      <li class="g-close"><figure>
+        <img src="assets/plates/saeule-detail.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="Close view of the waist of Säule. Light glows through the alabaster and is brightest in the gaps between the discs.">
+      </figure></li>
       <li class="g-lot"><figure class="piece" data-piece="lot" style="--ratio: 1200 / 1500">
         <div class="shot">
-          <img class="day" src="assets/plates/lot-day.webp" srcset="assets/plates/lot-day-s.webp 640w, assets/plates/lot-day.webp 840w" sizes="(max-width: 760px) 72vw, 32vw" width="840" height="1050" loading="lazy" decoding="async" alt="">
-          <img class="lit" src="assets/plates/lot-lit.webp" srcset="assets/plates/lot-lit-s.webp 640w, assets/plates/lot-lit.webp 840w" sizes="(max-width: 760px) 72vw, 32vw" width="840" height="1050" loading="lazy" decoding="async" alt="Lot: seven globes of opal and smoked glass hang at different heights on thin lines.">
+          <img class="day" src="assets/plates/lot-day.webp" srcset="assets/plates/lot-day-s.webp 800w, assets/plates/lot-day.webp 1200w" sizes="(max-width: 760px) 72vw, 32vw" width="1200" height="1500" loading="lazy" decoding="async" alt="">
+          <img class="lit" src="assets/plates/lot-lit.webp" srcset="assets/plates/lot-lit-s.webp 800w, assets/plates/lot-lit.webp 1200w" sizes="(max-width: 760px) 72vw, 32vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Lot: seven globes of opal and smoked glass hang at different heights on thin lines.">
         </div>
         <figcaption><h3>Lot</h3><p>Opal and smoked glass</p><p>Hung to fit the room</p></figcaption>
       </figure></li>
       <li class="g-falte"><figure class="piece" data-piece="falte" style="--ratio: 1760 / 1100">
         <div class="shot">
-          <img class="day" src="assets/plates/falte-day.webp" srcset="assets/plates/falte-day-s.webp 640w, assets/plates/falte-day.webp 1232w" sizes="(max-width: 760px) 100vw, 64vw" width="1232" height="770" loading="lazy" decoding="async" alt="">
-          <img class="lit" src="assets/plates/falte-lit.webp" srcset="assets/plates/falte-lit-s.webp 640w, assets/plates/falte-lit.webp 1232w" sizes="(max-width: 760px) 100vw, 64vw" width="1232" height="770" loading="lazy" decoding="async" alt="Falte: a folded bronze screen with a bright line of light in every fold.">
+          <img class="day" src="assets/plates/falte-day.webp" srcset="assets/plates/falte-day-s.webp 800w, assets/plates/falte-day.webp 1760w" sizes="(max-width: 760px) 100vw, 64vw" width="1760" height="1100" loading="lazy" decoding="async" alt="">
+          <img class="lit" src="assets/plates/falte-lit.webp" srcset="assets/plates/falte-lit-s.webp 800w, assets/plates/falte-lit.webp 1760w" sizes="(max-width: 760px) 100vw, 64vw" width="1760" height="1100" loading="lazy" decoding="async" alt="Falte: a folded bronze screen with a bright line of light in every fold.">
         </div>
         <figcaption><h3>Falte</h3><p>Folded bronze sheet</p><p>4.8 m long</p></figcaption>
       </figure></li>
@@ -89,14 +108,14 @@
 
   <section class="light" id="light" aria-labelledby="light-title">
     <div class="stage" id="stage">
-      <img class="fill" id="stage-still" src="assets/plates/kelch-bronze-1.webp" width="1320" height="825" loading="lazy"
+      <img class="fill" id="stage-still" src="assets/plates/kelch-bronze-1.webp" width="1760" height="1100" loading="lazy"
            alt="Kelch: five tilted bronze shades stacked on one stem beside a window. Low sun throws the shadow of the piece onto the wall.">
       <canvas class="fill" id="kelch" aria-hidden="true"></canvas>
     </div>
     <form class="desk" id="desk">
       <h2 id="light-title">One piece, one evening</h2>
       <div class="hour">
-        <output class="clock" id="clock" for="hour" aria-hidden="true">17:00</output>
+        <output class="clock" id="clock" for="hour" aria-hidden="true"><i>1</i><i>7</i><i class="colon">:</i><i>0</i><i>0</i></output>
         <div class="dial">
           <label class="sr" for="hour">Time of day</label>
           <input type="range" id="hour" min="14" max="22" step="0.05" value="17" aria-valuetext="17:00, low sun">
@@ -118,14 +137,18 @@
   </section>
 
   <section class="studio" id="studio" aria-labelledby="studio-title">
-    <h2 id="studio-title">We finish each piece in the room where it will stay, at the hour it will be seen.</h2>
+    <img src="assets/plates/halm-detail.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Close view of Halm: opal glass tips glowing at the ends of thin bronze stems.">
+    <div>
+      <h2 id="studio-title">We finish each piece in the room where it will stay, at the hour it will be seen.</h2>
+      <a class="ask" href="commission.html">Commission a piece</a>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
   <p class="wordmark">Atelier Kron</p>
   <p><a href="mailto:studio@atelierkron.example">studio@atelierkron.example</a></p>
-  <p class="note">A fictional studio. Every picture here is a 3D render.</p>
+  <p class="note">A fictional studio. Every picture here is a 3D render. <a href="desk.html">Studio desk</a></p>
 </footer>
 </body>
 </html>

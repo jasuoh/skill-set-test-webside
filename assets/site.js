@@ -10,6 +10,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const PLATES = 'assets/plates/';
+  const small = matchMedia('(max-width: 900px)').matches ? '-s' : '';   // lighter passes for phones
 
   /* ---------- light maths ---------- */
   function kelvin(k) {
@@ -147,7 +148,7 @@
     });
     box.addEventListener('pointerleave', () => { if (!intro) { aim(REST); focusTo = .75; } });
 
-    gl.add([0, 1, 2, 3, 4, 5].map(i => `pass/hero${tall ? '-tall' : ''}-arc${i}.webp`).concat(`pass/hero${tall ? '-tall' : ''}-day.webp`)).then(() => {
+    gl.add([0, 1, 2, 3, 4, 5].map(i => `arc${i}`).concat('day').map(k => `pass/hero${tall ? '-tall' : ''}-${k}${small}.webp`)).then(() => {
       gl.set(mix());
       if (calm() || scrollY > innerHeight / 2) return;
       // The one authored moment: from the resting picture, the light goes round once and comes home.
@@ -174,7 +175,7 @@
 
   /* ---------- light: one evening, two materials ---------- */
   // hour of each rendered sun position, its strength and its Kelvin; between two hours they cross-fade
-  const SUNS = [[14, 1, 5500], [17, .95, 4300], [18.7, .6, 3300]];
+  const SUNS = [[14, 1, 5500], [15, 1, 5200], [16, .98, 4800], [17, .95, 4300], [18, .8, 3700], [18.9, .5, 3100]];
   function curve(h, pts) {
     if (h <= pts[0][0]) return pts[0][1];
     for (let i = 1; i < pts.length; i++) if (h <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (h - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]));
@@ -183,7 +184,7 @@
   const evening = h => [
     lamp(curve(h, [[17, 0], [18.5, .22], [20, .75], [22, .85]]), 3100),
     lamp(curve(h, [[14, .9], [17, .62], [19, .34], [20.5, .15], [22, .045]]), curve(h, [[14, 6600], [17, 6300], [19.5, 9500], [22, 12000]])),
-    ...SUNS.map(([at, w, k], i) => lamp(curve(h, [[SUNS[i - 1]?.[0] ?? 13, 0], [at, w], [SUNS[i + 1]?.[0] ?? 20, 0]]), k))
+    ...SUNS.map(([at, w, k], i) => lamp(curve(h, [[SUNS[i - 1]?.[0] ?? 13, 0], [at, w], [SUNS[i + 1]?.[0] ?? 20.1, 0]]), k))
   ];
   const word = h => h < 16 ? 'daylight' : h < 18.75 ? 'low sun' : h < 20.75 ? 'dusk' : 'night';
   const STOPS = [14, 17, 19.5, 22];
@@ -192,11 +193,11 @@
     const stage = $('#stage'), still = $('#stage-still'), canvas = $('#kelch'), range = $('#hour'), clock = $('#clock');
     const buttons = [...document.querySelectorAll('.stops button')], form = $('#desk');
     const gl = relight(canvas, () => [.68, .61]);
-    const names = ['lamp', 'sky', 'sun1', 'sun2', 'sun3'];
+    const names = ['lamp', 'sky', 'sun1', 'sun2', 'sun3', 'sun4', 'sun5', 'sun6'];
     const slot = {}, share = { bronze: 1, glass: 0 };
     let hour = 17, mat = 'bronze', anim = {}, matAnim = {}, broken = !gl;
     const loading = {};
-    const fetchMaterial = m => loading[m] ??= gl.add(names.map(k => `pass/kelch-${m}-${k}.webp`)).then(i => { slot[m] = i; });
+    const fetchMaterial = m => loading[m] ??= gl.add(names.map(k => `pass/kelch-${m}-${k}${small}.webp`)).then(i => { slot[m] = i; });
 
     function paint() {
       const total = Math.round(hour * 60), hh = String(Math.floor(total / 60)), mm = String(total % 60).padStart(2, '0');
@@ -256,5 +257,42 @@
     hour = +range.value; paint();
   }
 
-  hero(); gallery(); light();
+  /* ---------- walk: scroll moves the camera through the arches ---------- */
+  function walk() {
+    const box = $('#walk'), canvas = $('#walk-film'), title = $('#walk-title'), N = 72, frames = [];
+    if (calm()) return;
+    const g = canvas.getContext('2d'), step = small ? 2 : 1;
+    let at = 0, running = false, visible = false;
+    const goal = () => Math.round(clamp(-box.getBoundingClientRect().top / (box.offsetHeight - innerHeight)) * (N - 1));   // rest on a whole frame, blends only show in motion
+    const nearest = i => { for (let d = 0; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; } };
+    function cover(im, alpha) {
+      const W = canvas.width, H = canvas.height, k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k;
+      g.globalAlpha = alpha; g.drawImage(im, (W - w) * lerp(.42, .5, clamp(at / N * 1.6)), (H - h) / 2, w, h);
+    }
+    function draw() {
+      const r = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(canvas.clientWidth * r), H = Math.round(canvas.clientHeight * r);
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      const i = Math.floor(at), a = nearest(i), b = nearest(Math.min(N - 1, i + 1)); if (!a) return;
+      cover(a, 1); if (b !== a) cover(b, at - i);                    // blend neighbours so slow scrolling stays smooth
+      canvas.dataset.ready = '';
+      title.style.opacity = 1 - clamp((at - 1) / 5);
+    }
+    function tick() {
+      const to = goal(); at += (to - at) * .16; if (Math.abs(to - at) < .02) at = to;
+      draw(); if (visible && at !== to) requestAnimationFrame(tick); else running = false;
+    }
+    const go = () => { if (!running && visible) { running = true; requestAnimationFrame(tick); } };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; go(); }).observe(box);
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
+    // coarse frames first, so the walk works at once and fills in while you scroll
+    const order = [...Array(N).keys()].filter(i => i % step === 0 || i === N - 1).sort((a, b) => (a % 8 ? 1 : 0) - (b % 8 ? 1 : 0) || a - b);
+    const near = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return; near.disconnect();
+      const pull = async () => { while (order.length) { const i = order.shift(), im = new Image(); im.src = `${PLATES}walk/${String(i).padStart(2, '0')}.webp`; try { await im.decode(); frames[i] = im; running = false; go(); } catch { /* the nearest frame stands in */ } } };
+      await Promise.all(Array.from({ length: 5 }, pull));
+    }, { rootMargin: '60% 0px' });
+    near.observe(box);
+  }
+
+  hero(); walk(); gallery(); light();
 })();

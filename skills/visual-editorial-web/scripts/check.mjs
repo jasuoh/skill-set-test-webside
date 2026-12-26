@@ -1,10 +1,12 @@
 // Checks the mechanical rules of SKILL.md against a built page.
-// Usage: node skills/visual-editorial-web/scripts/check.mjs [page.html] [style.css] [script.js]
+// Usage: node skills/visual-editorial-web/scripts/check.mjs [page.html] [style.css ...] [script.js ...]
 import { readFileSync } from 'node:fs';
 
-const [html = 'index.html', css = 'assets/site.css', js = 'assets/site.js'] = process.argv.slice(2);
+const args = process.argv.slice(2), pick = (re, d) => args.filter(a => re.test(a))[0] ? args.filter(a => re.test(a)) : [d];
+const read = files => files.map(f => readFileSync(f, 'utf8')).join('\n');
 const strip = s => s.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '');
-const H = strip(readFileSync(html, 'utf8')), C = strip(readFileSync(css, 'utf8')), J = readFileSync(js, 'utf8');
+const [html] = pick(/\.html$/, 'index.html');
+const H = strip(read([html])), C = strip(read(pick(/\.css$/, 'assets/site.css'))), J = read(pick(/\.js$/, 'assets/site.js'));
 const fails = [];
 const rule = (ok, msg) => { if (!ok) fails.push(msg); };
 
@@ -34,7 +36,7 @@ const outside = C.replace(/:root\s*{[^}]*}/, '').match(/#[0-9a-f]{3,8}\b|rgba?\(
 rule(!outside, `colour outside the tokens: ${outside}`);
 
 // required CSS and HTML
-rule(/prefers-reduced-motion/.test(C) && /prefers-reduced-motion/.test(J), 'reduced motion not handled in both CSS and JS');
+rule(/prefers-reduced-motion/.test(C) && (/prefers-reduced-motion/.test(J) || !/requestAnimationFrame/.test(J)), 'reduced motion not handled in both CSS and JS');
 rule(/tabular-nums/.test(C), 'tabular figures missing');
 rule(/:focus-visible/.test(C), 'visible focus missing');
 rule((H.match(/<h1[\s>]/g) || []).length === 1, 'needs exactly one h1');
@@ -49,7 +51,7 @@ rule(!/[→·↗]/.test(text), 'arrow or middle dot in text');
 rule(!/\b(elevate|crafted|timeless|seamless|unleash|curated)\b/i.test(text), 'cliché word');
 
 const ratios = new Set([...H.matchAll(/--ratio:\s*([\d.]+\s*\/\s*[\d.]+)/g)].map(m => m[1]));
-rule(ratios.size >= 3, `gallery uses ${ratios.size} picture ratios, needs 3`);
+rule(!/class="gallery"/.test(H) || ratios.size >= 3, `gallery uses ${ratios.size} picture ratios, needs 3`);
 
 if (fails.length) { console.error(fails.map(f => `✗ ${f}`).join('\n')); process.exit(1); }
 console.log(`All mechanical rules pass (${Object.keys(tok).length} colour tokens checked). Now do the review in section 9.`);

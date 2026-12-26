@@ -300,7 +300,7 @@ def lot():
 
 
 # azimuth and elevation in degrees: the window patch crosses the wall from left to right
-SUNS = {'sun1': (42, 24), 'sun2': (53, 16.5), 'sun3': (62, 9.5)}
+SUNS = {'sun1': (40, 25.5), 'sun2': (45, 22), 'sun3': (50, 18.5), 'sun4': (54, 15.5), 'sun5': (58.5, 12), 'sun6': (63, 8.5)}
 
 
 def _kelch(material):
@@ -330,33 +330,93 @@ def _kelch(material):
     return ['lamp', 'sky', *SUNS]
 
 
+def look(loc, target, lens, w, h, fstop=0):
+    """Replaces the scene camera."""
+    bpy.data.objects.remove(bpy.context.scene.camera); camera(loc, target, lens, w, h, fstop=fstop)
+
+
+WALK = 72
+
+
+def walk(t=0):
+    """Through the seven gates of Tor toward Mond on the end wall. t runs from 0 to 1."""
+    tor()
+    R = .92; e = (pi / 2, 0, 0); c = (0, 6.42, 1.5)
+    lathe([(.0001, 0), (R - .03, 0), (R - .012, 0), (R - .003, .003), (R, .012), (R, .03), (R - .003, .039), (R - .012, .042), (.0001, .042)],
+          mat((.30, .20, .13), .33, 1, bump=.05, scale=16, mottled=.35), c, 180, rot=e)
+    lathe([(R - .13, -.05), (R - .10, -.05), (R - .10, -.07), (R - .13, -.07), (R - .13, -.05)], opal('lit', 40), c, 180, rot=e)
+    u = t * t * (3 - 2 * t)
+    x = 1.35 * (1 - u) ** 2.2; y = -6.9 + 9.6 * t
+    look((x, y, 1.5), (0, 6.4, 1.5 - .04 * (1 - u)), 27, 1600, 900)
+    return ['lit', 'day']
+
+
+def saeule_detail():
+    g = saeule(); look((.95, -1.55, 1.62), (.05, 0, 1.36), 62, 1500, 1000, 2.8); return g
+
+
+def halm_detail():
+    g = halm(); look((.55, -2.1, 2.05), (.12, 0, 2.22), 60, 1200, 1500, 2.0); return g
+
+
+def kelch_detail():
+    g = _kelch('bronze'); look((.75, -1.75, 1.12), (.12, 0, 1.24), 52, 1600, 1000, 4); return g
+
+
 def bronze_kelch(): return _kelch('bronze')
 def glass_kelch(): return _kelch('glass')
 
 
-SCENES = {f.__name__: f for f in (hero, hero_tall, saeule, falte, mond, halm, tor, lot, bronze_kelch, glass_kelch)}
+SCENES = {f.__name__: f for f in (hero, hero_tall, saeule, falte, mond, halm, tor, lot, bronze_kelch, glass_kelch, saeule_detail, halm_detail, kelch_detail)}
+
+
+def setup(scale, spp, heavy):
+    s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
+    s.render.threads_mode = 'FIXED'; s.render.threads = os.cpu_count()
+    c.device = 'CPU'; c.samples = spp; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
+    c.use_adaptive_sampling = True; c.adaptive_threshold = .03
+    c.max_bounces = 10 if heavy else 5; c.transmission_bounces = 10 if heavy else 4; c.sample_clamp_indirect = 8
+    c.blur_glossy = .6; c.caustics_refractive = True
+    s.render.resolution_percentage = round(scale * 100)
+    s.render.image_settings.file_format = 'OPEN_EXR'; s.render.image_settings.color_depth = '16'
+
+
+def light(weights):
+    for k, L in ON.items():
+        for inp, st in L: inp.default_value = st * weights.get(k, 0)
+    for k, L in LAMPS.items():
+        for d, en in L: d.energy = en * weights.get(k, 0)
+
+
+def tint(kelvins):
+    """Colours the lights themselves, for frames that are rendered as one finished mix."""
+    from lightmix import kelvin
+    for k, L in LAMPS.items():
+        for d, _ in L: d.color = [a * float(b) for a, b in zip(d.color, kelvin(kelvins[k]))]
+    for k, L in ON.items():
+        for inp, _ in L:
+            c = next(n for n in inp.id_data.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Color']; c.default_value = [*(a * float(b) for a, b in zip(c.default_value[:3], kelvin(kelvins[k]))), 1]
+
+
+def shoot(path):
+    if os.path.exists(path): return            # a stopped queue picks up where it left off
+    bpy.context.scene.render.filepath = path + '.part.exr'
+    bpy.ops.render.render(write_still=True); os.replace(path + '.part.exr', path); print('DONE', os.path.basename(path), flush=True)
+
 
 if __name__ == '__main__':
     out, scale, spp = sys.argv[1], float(sys.argv[2]), int(sys.argv[3])
     os.makedirs(out, exist_ok=True)
-    for want in sys.argv[4:] or SCENES:
+    for want in sys.argv[4:] or [*SCENES, 'walk']:
         name, _, only = want.partition(':')
-        reset(); groups = SCENES[name]()
-        s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
-        s.render.threads_mode = 'FIXED'; s.render.threads = int(os.environ.get('THREADS', os.cpu_count()))
-        c.device = 'CPU'; c.samples = spp; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
-        c.use_adaptive_sampling = True; c.adaptive_threshold = .04
-        glass = name in ('glass_kelch', 'lot'); c.max_bounces = 10 if glass else 5; c.transmission_bounces = 10 if glass else 4; c.sample_clamp_indirect = 8
-        c.blur_glossy = .6; c.caustics_refractive = True
-        s.render.resolution_percentage = int(scale * 100)
-        s.render.image_settings.file_format = 'OPEN_EXR'; s.render.image_settings.color_depth = '16'
-        s.render.use_persistent_data = True
+        if name == 'walk':                     # one finished light mix per frame, colour comes later in grade.py
+            step = int(only or 1)
+            for f in range(0, WALK, step):
+                p = f'{out}/walk{f:02d}.mix.exr'
+                if os.path.exists(p): continue
+                reset(); walk(f / (WALK - 1)); setup(scale, spp, False); light({'lit': 1, 'day': .22}); tint({'lit': 3500, 'day': 7600}); shoot(p)
+            continue
+        reset(); groups = SCENES[name](); setup(scale, spp, name in ('glass_kelch', 'lot'))
         for g in groups:
             if only and g != only: continue
-            for k, L in ON.items():
-                for inp, st in L: inp.default_value = st if k == g else 0
-            for k, L in LAMPS.items():
-                for d, en in L: d.energy = en if k == g else 0
-            s.render.filepath = os.path.join(out, f'{name}.{g}.exr')
-            bpy.ops.render.render(write_still=True)
-            print('DONE', name, g, flush=True)
+            light({g: 1}); shoot(f'{out}/{name}.{g}.exr')

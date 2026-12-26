@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commission a piece, Atelier Kron</title>
+<meta name="claude:search" content="Commission page of a fictional light-sculpture studio. Choose a piece and material, set the room height, see it to scale beside a person, and send a request to a mock backend that runs in the browser.">
+<meta name="description" content="Choose a piece, see it to scale in your room and send a request. A demo, nothing leaves your browser.">
+<meta name="theme-color" content="#DDE3E0">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/red-rose.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/commission.js" type="module"></script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the form</a>
+<header class="top on-light">
+  <a class="wordmark" href="index.html">Atelier Kron</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#light">Light</a><a href="commission.html" aria-current="page">Commission</a></nav>
+</header>
+<main id="main" class="order">
+  <div class="view">
+    <figure class="preview" id="preview">
+      <img class="fill" id="preview-back" src="assets/plates/kelch-bronze-3.webp" width="1760" height="1100" alt="">
+      <img class="fill" id="preview-front" src="assets/plates/kelch-bronze-3.webp" width="1760" height="1100" alt="Kelch in bronze at night.">
+    </figure>
+    <figure class="scale">
+      <svg id="scale" role="img" aria-labelledby="scale-text"></svg>
+      <figcaption id="scale-text">Kelch beside a person, to scale.</figcaption>
+    </figure>
+  </div>
+
+  <form id="order" novalidate>
+    <h1>Commission a piece</h1>
+    <noscript><p>This form needs JavaScript.</p></noscript>
+    <fieldset class="pieces"><legend>Piece</legend><div id="pieces"></div></fieldset>
+    <fieldset class="chips" id="materials"><legend>Material</legend><div></div></fieldset>
+    <fieldset class="chips"><legend>When it will mostly be seen</legend><div>
+      <label><input type="radio" name="hour" value="Daylight"><span>Daylight</span></label>
+      <label><input type="radio" name="hour" value="Dusk"><span>Dusk</span></label>
+      <label><input type="radio" name="hour" value="Night" checked><span>Night</span></label>
+    </div></fieldset>
+    <div class="field">
+      <label for="room">Room height <output id="room-out" for="room">3.2 m</output></label>
+      <input type="range" id="room" name="room" min="2.2" max="6" step="0.1" value="3.2" aria-describedby="room-help">
+      <p class="help" id="room-help" role="status"></p>
+    </div>
+    <div class="pair">
+      <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="off" maxlength="60" aria-describedby="name-error"><p class="error" id="name-error"></p></div>
+      <div class="field"><label for="place">Room and town</label><input type="text" id="place" name="place" autocomplete="off" maxlength="80" aria-describedby="place-error"><p class="error" id="place-error"></p></div>
+    </div>
+    <div class="field"><label for="note">Anything we should know <span>optional</span></label><textarea id="note" name="note" rows="3" maxlength="400"></textarea></div>
+    <div class="send"><button class="main" type="submit">Send request</button><p>A demo. What you type stays in this browser.</p></div>
+  </form>
+
+  <section class="done" id="done" hidden tabindex="-1" aria-labelledby="done-title">
+    <h2 id="done-title"></h2>
+    <p id="done-text"></p>
+    <ol class="steps" id="done-steps"></ol>
+    <div class="send"><a class="main" id="done-desk" href="desk.html">Open it at the studio desk</a><button class="plain" type="button" id="again">Send another request</button></div>
+  </section>
+</main>
+<footer class="foot slim"><p class="note">A fictional studio. Every picture here is a 3D render.</p><p><a href="desk.html">Studio desk</a></p></footer>
+</body>
+</html>

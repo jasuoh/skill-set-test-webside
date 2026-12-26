@@ -28,10 +28,10 @@ async function save(p, name) {
   console.log(name);
 }
 for (const j of jobs) {
-  if (j === 'hero') await save(await open('#crown', 1440, 810), 'hero');
-  else if (j === 'tall') await save(await open('#crown', 810, 1440), 'hero-tall');
+  if (j === 'hero') await save(await open('#crown', 1920, 1080), 'hero');
+  else if (j === 'tall') await save(await open('#crown', 1080, 1920), 'hero-tall');
   else {
-    const p = await open('#kelch', 1320, 825);
+    const p = await open('#kelch', 1760, 1100);
     if (j === 'glass') { await p.evaluate(() => document.querySelector('input[value=glass]').click()); await p.waitForTimeout(4000); }
     for (const i of [0, 1, 2, 3]) {
       await p.evaluate(i => document.querySelectorAll('.stops button')[i].click(), i);

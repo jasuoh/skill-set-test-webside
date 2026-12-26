@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio desk, Atelier Kron</title>
+<meta name="claude:search" content="Back office of a fictional light-sculpture studio. Lists commissions, filters them by stage, opens one to see its picture, facts and history, and moves it to the next stage through a mock backend in the browser.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DDE3E0">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/red-rose.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/desk.js" type="module"></script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the commissions</a>
+<header class="top on-light">
+  <a class="wordmark" href="index.html">Atelier Kron</a>
+  <nav aria-label="Main"><a href="index.html">Website</a><a href="commission.html">Commission</a><a href="desk.html" aria-current="page">Desk</a></nav>
+</header>
+<main id="main" class="bench">
+  <div class="bench-head">
+    <h1>Commissions</h1>
+    <p id="summary" role="status">Loading commissions</p>
+  </div>
+  <div class="tools">
+    <div class="stages" id="stages" role="group" aria-label="Show stage"></div>
+    <label class="find"><span class="sr">Search by name, place or piece</span><input type="search" id="find" placeholder="Search" autocomplete="off"></label>
+  </div>
+  <div class="split">
+    <ul class="rows" id="rows" role="list"></ul>
+    <aside class="sheet" id="sheet" aria-label="Selected commission" tabindex="-1"></aside>
+  </div>
+  <details class="traffic">
+    <summary>Mock backend requests</summary>
+    <p>This desk talks to a small REST API that runs in your browser. The data is sample data, stored only on this device.</p>
+    <table><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Status</th><th scope="col">Time</th></tr></thead><tbody id="traffic"></tbody></table>
+    <button class="plain" type="button" id="reset">Reset sample data</button>
+  </details>
+</main>
+<footer class="foot slim"><p class="note">A demo for a fictional studio. All names are made up.</p><p><a href="commission.html">Send a request</a></p></footer>
+</body>
+</html>

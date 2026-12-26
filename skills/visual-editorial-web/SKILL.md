@@ -86,6 +86,8 @@ Budget: at least 90% of the first screen of every picture section is picture. At
 - **`prefers-reduced-motion: reduce`:** no load moment, every change lands at once, all controls and states still work.
 - Canvas: one on screen at a time, pixel ratio capped at 2, draws only when a value changes, stops off screen. A real image sits beneath it and is the fallback.
 
+**Scroll film.** At most one per site, and only when moving through the space tells something a still cannot. The frames follow the scroll position and never take over the scrollbar. Come to rest on a whole frame, load coarse frames first, and show one still when reduced motion is on.
+
 ## 6. Pictures and captions
 
 - One picture, one object, one main light. The surroundings give scale: a doorway, a floor line, a window.
@@ -94,6 +96,8 @@ Budget: at least 90% of the first screen of every picture section is picture. At
 - A picture that can be switched carries a real `<button aria-pressed>` with a visible text label, and it works by touch and keyboard.
 - Placeholders are finished pictures or empty `--plaster` slots at the right ratio. Never a grey box with a label.
 - Say plainly when images are rendered or a brand is fictional.
+
+**Working pages** (forms, lists, a back office) use the same type and tokens with the volume turned down: one display-size heading, rules instead of cards, one filled button per view, state shown by a word plus a mark and never by colour alone. Errors say what to do next and sit beside the field.
 
 ## 7. Banned
 
